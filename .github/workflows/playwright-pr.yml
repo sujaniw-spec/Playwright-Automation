@@ -26,8 +26,13 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Run selected Playwright tests
-        run: npx playwright test tests/NetworkTest2.spec.js tests/UIBasictest.spec.js
+      - name: Verify Playwright configuration
+        run: |
+          node -e "const c = require('./playwright.config'); console.log('Browser:', c.use.browserName); console.log('Headless:', c.use.headless);"
+          npx playwright test --config=./playwright.config.js --list tests/Assignment/browse-events.spec.js
+
+      - name: Run selected Playwright test
+        run: npx playwright test --config=./playwright.config.js tests/Assignment/browse-events.spec.js
 
       - name: Upload Playwright report
         if: always()
