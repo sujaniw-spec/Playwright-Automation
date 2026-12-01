@@ -22,7 +22,7 @@ const config = ({
     navigationTimeout: 20 * 1000, //maximum time for each navigation
 
     browserName: 'chromium',
-    headless: false,
+    headless: true,
     screenshot: 'only-on-failure',
     trace: 'on',
     launchOptions: {
