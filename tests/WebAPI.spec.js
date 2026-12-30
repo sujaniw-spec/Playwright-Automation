@@ -17,7 +17,7 @@ test.beforeAll(async () => {
     expect(loginResponse.ok()).toBeTruthy();
     const LoginResponseJson = await loginResponse.json();
     token = LoginResponseJson.token;
-    console.log(token);
+    // console.log(token);
 
     //Create order
     const orderResponse = await apiContext.post("https://rahulshettyacademy.com/api/ecom/order/create-order",
