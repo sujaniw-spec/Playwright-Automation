@@ -3,7 +3,7 @@ const { APIUtils } = require('./utils/APIUtils');
 const loginPayLoad = { userEmail: "asha.silva@abc.com", userPassword: "Asha123#@" };
 const oderPayload = { orders: [{ country: "Cuba", productOrderedId: "6960eac0c941646b7a8b3e68" }] };
 const fakePayLoadOrders = { data: [], message: "No Orders" };
-
+const { customTest } = require('./utils/fixtures.js');
 let responses;
 
 
@@ -37,5 +37,24 @@ test('Client App login', async ({ page }) => {
     //await page.locator("tbody").waitFor();
 
     //const rows = page.locator("tbody tr");
+});
+
+customTest.only('Network test Intercept', async ({ authenticatePage }) => {
+
+    await authenticatePage.route("https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*",
+        async route => {
+            const response = await route.fetch();
+            await route.fulfill({ response, json: fakePayLoadOrders });
+        }
+    );
+
+
+
+
+    await authenticatePage.locator("[routerlink*='myorders']").click();
+    //await authenticatePage.waitForResponse("https://rahulshettyacademy.com/api/ecom/order/get-orders-for-customer/*");
+
+    await expect(authenticatePage.locator(".mt-4")).toContainText("No Orders");
+    console.log(await authenticatePage.locator(".mt-4").textContent());
 });
 

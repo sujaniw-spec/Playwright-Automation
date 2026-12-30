@@ -1,5 +1,5 @@
 
-name: Playwright PR Tests
+name: Playwright PR Only Tests 
 
 on:
   pull_request:
